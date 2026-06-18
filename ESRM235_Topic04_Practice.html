@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 4 Practice: Externalities and the Pigouvian Tax</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-note { font-family: Arial, sans-serif; font-size: 0.75rem; color: #2E6096; background: #e8f0fb; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s, border-color 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 220px; }
+  .num-row input[type=text] { width: 120px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 4 Practice: Externalities and the Pigouvian Tax</h2>
+  <p>5 problems · Problems 2–4 are linked — work them in order</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<!-- P1 -->
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A new coffee shop opens and draws customers away from your café, reducing your revenue. Is this a technological externality that justifies policy intervention?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q1" value="a"> Yes — your business suffers a real cost, which is a negative externality.</label></li>
+      <li><label><input type="radio" name="q1" value="b"> No — this is a pecuniary externality that works through market competition, not a spillover bypassing the market.</label></li>
+      <li><label><input type="radio" name="q1" value="c"> Yes — any spillover effect on a third party qualifies as a market failure.</label></li>
+      <li><label><input type="radio" name="q1" value="d"> No — externalities only apply to environmental problems, not business competition.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(1,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      This is a <em>pecuniary</em> externality — the effect operates through the market price mechanism (competition for customers) and is exactly how markets are supposed to work. It is not a policy problem. A <em>technological</em> externality bypasses the market: pollution drifting onto your property, noise disrupting your sleep. The distinction is crucial: finding that your interests are hurt by someone else's actions is not sufficient to identify a market failure.
+    </div>
+  </div>
+</div>
+
+<!-- P2 -->
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Calculation</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A steel mill produces output Q. Inverse demand (= MSB): <strong>P = 70 − Q</strong>. The mill's marginal private cost: <strong>MPC = 10 + 2Q</strong>. Pollution imposes marginal damage on downstream communities: <strong>MD = Q</strong>.</div>
+      Find the <strong>market equilibrium quantity Q_M</strong> (where MPC = MSB) and the <strong>socially efficient quantity Q*</strong> (where MSC = MSB, with MSC = MPC + MD).
+    </div>
+    <div class="num-row"><label>Market equilibrium Q_M =</label><input type="text" id="q2a" placeholder="units"></div>
+    <div class="num-row"><label>Efficient quantity Q* =</label><input type="text" id="q2b" placeholder="units"></div>
+    <button class="btn-check" onclick="checkTwo(2,'q2a',20,0.5,'q2b',15,0.5)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      Market equilibrium (MPC = MSB):
+      <div class="math-block">70 − Q = 10 + 2Q  →  60 = 3Q  →  Q_M = 20</div>
+      MSC = MPC + MD = (10 + 2Q) + Q = 10 + 3Q. Efficient outcome (MSC = MSB):
+      <div class="math-block">70 − Q = 10 + 3Q  →  60 = 4Q  →  Q* = 15</div>
+      The market overproduces by 5 units because the mill ignores the $Q damage it imposes on downstream communities. Those 5 units are individually profitable but socially costly.
+    </div>
+  </div>
+</div>
+
+<!-- P3 -->
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Calculation</span><span class="problem-note">Uses Problem 2 result</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      Using Q* = 15 from Problem 2, find the <strong>Pigouvian tax rate t*</strong> that internalizes the externality. (The tax equals marginal damage evaluated at Q*.)
+    </div>
+    <div class="num-row"><label>Pigouvian tax t* = $</label><input type="text" id="q3" placeholder="per unit"></div>
+    <button class="btn-check" onclick="checkOne(3,'q3',15,0.5)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      The Pigouvian tax is set equal to marginal damage at the efficient quantity:
+      <div class="math-block">t* = MD at Q* = Q* = 15  →  t* = $15 per unit</div>
+      With this tax, the mill's effective marginal cost becomes MPC + t = (10 + 2Q) + 15 = 25 + 2Q. Setting this equal to demand: 70 − Q = 25 + 2Q → 45 = 3Q → Q = 15 ✓. The market now produces the efficient quantity without direct regulation of output.
+    </div>
+  </div>
+</div>
+
+<!-- P4 -->
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Calculation</span><span class="problem-note">Uses Problem 2 result</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      Calculate the <strong>deadweight loss (DWL)</strong> from the externality — the triangle between MSC and MSB from Q* = 15 to Q_M = 20.<br>
+      <span style="font-size:0.9rem;font-family:Arial,sans-serif;color:#555;display:block;margin-top:6px;">DWL = ½ × (Q_M − Q*) × [MSC(Q_M) − MSB(Q_M)]</span>
+    </div>
+    <div class="num-row"><label>Deadweight loss DWL =</label><input type="text" id="q4" placeholder="dollars"></div>
+    <button class="btn-check" onclick="checkOne(4,'q4',50,1)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      At Q_M = 20: MSC = 10 + 3(20) = 70; MSB = 70 − 20 = 50.
+      <div class="math-block">DWL = ½ × (20 − 15) × (70 − 50)
+     = ½ × 5 × 20
+     = $50</div>
+      This $50 represents the net social loss from the 5 units between Q* and Q_M — units for which the full social cost (MSC) exceeds the social benefit (MSB). A correctly set Pigouvian tax eliminates this loss entirely.
+    </div>
+  </div>
+</div>
+
+<!-- P5 -->
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">Research on beekeeping finds that nearby apple orchards benefit from pollination services provided by bees at no charge to the orchardist. This is an example of:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> A negative externality — the beekeeper imposes an uncompensated cost on the orchard.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> A positive externality — the beekeeper confers an uncompensated benefit on the orchard, leading to underprovision of beekeeping relative to the social optimum.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> No externality — both parties benefit, so the market handles it efficiently.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> A Pigouvian subsidy problem — the orchard should be taxed for receiving free benefits.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      This is the classic positive externality example from Meade (1952). Beekeeping generates pollination benefits for nearby orchards that the beekeeper cannot charge for. Because the private return to beekeeping is less than the social return, the market provides too little beekeeping relative to the efficient level. The correction is a Pigouvian <em>subsidy</em> to beekeeping (not a tax), equal to the marginal external benefit at the efficient quantity. Note: Cheung (1973) later showed that in practice, beekeepers and orchardists often negotiate contracts — a Coasian solution to this externality (see Topic 5).
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3><p id="score-msg"></p>
+</div>
+</div>
+
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkOne(num,inputId,correct,tol){const raw=document.getElementById(inputId).value.trim().replace(/[$,\s]/g,'');const val=parseFloat(raw);const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');if(isNaN(val)){alert('Enter a number.');return;}fb.style.display='block';btn.disabled=true;document.getElementById(inputId).disabled=true;if(Math.abs(val-correct)<=tol){fb.className='feedback correct';fb.innerHTML='✓ Correct!';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkTwo(num,idA,cA,tA,idB,cB,tB){const vA=parseFloat(document.getElementById(idA).value.trim().replace(/[,\s]/g,'')),vB=parseFloat(document.getElementById(idB).value.trim().replace(/[,\s]/g,''));const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');if(isNaN(vA)||isNaN(vB)){alert('Enter both values.');return;}fb.style.display='block';btn.disabled=true;document.getElementById(idA).disabled=true;document.getElementById(idB).disabled=true;const okA=Math.abs(vA-cA)<=tA,okB=Math.abs(vB-cB)<=tB;if(okA&&okB){fb.className='feedback correct';fb.innerHTML='✓ Correct! Q_M = '+cA+', Q* = '+cB+'.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite.'+((!okA)?' Check Q_M: set MPC = MSB.':'')+((!okB)?' Check Q*: set MSC = MSB, where MSC = MPC + MD.':'');}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 5 problems completed.';document.getElementById('score-msg').textContent='Problems 2–4 form the core externality diagram. Make sure you can reconstruct it from scratch before the midterm.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>

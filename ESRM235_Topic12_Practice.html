@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 12 Practice: Valuation II — Stated Preference and Value of Statistical Life</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-note { font-family: Arial, sans-serif; font-size: 0.75rem; color: #2E6096; background: #e8f0fb; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 240px; }
+  .num-row input[type=text] { width: 140px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 12 Practice: Valuation II — Stated Preference and Value of Statistical Life</h2>
+  <p>5 problems · Contingent valuation, choice experiments, VSL calculation</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">Contingent valuation (CV) and choice experiments are called "stated preference" methods because:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q1" value="a"> They use market transaction data to infer preferences indirectly.</label></li>
+      <li><label><input type="radio" name="q1" value="b"> They ask people to state their values — through survey questions about willingness to pay — rather than inferring values from observed behavior.</label></li>
+      <li><label><input type="radio" name="q1" value="c"> Respondents are required by statute to state their true preferences under oath.</label></li>
+      <li><label><input type="radio" name="q1" value="d"> They measure stated prices in markets for environmental goods.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(1,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      Stated preference methods are unique in being able to measure non-use values (existence, bequest, option) — values that generate no observable market behavior. This is their main advantage over revealed preference methods (travel cost, hedonic pricing). Their main vulnerability: hypothetical bias (stated WTP often exceeds actual WTP), strategic bias (respondents shade answers to influence policy outcomes), and sensitivity to framing. Careful design — embedding scenarios in realistic contexts, using payment vehicles respondents find plausible — reduces but does not eliminate these problems.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Calculation — VSL</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A labor economist studies wage premiums for risky occupations. Workers in a hazardous job accept a 1-in-10,000 annual increase in mortality risk in exchange for a <strong>$700</strong> annual wage premium (controlling for other job attributes).</div>
+      Calculate the implied <strong>Value of a Statistical Life (VSL)</strong>.<br>
+      <span style="font-size:0.9rem;font-family:Arial,sans-serif;color:#555;display:block;margin-top:5px;">VSL = Wage premium / Change in mortality risk</span>
+    </div>
+    <div class="num-row"><label>VSL = $</label><input type="text" id="q2" placeholder="e.g. 7000000"></div>
+    <button class="btn-check" onclick="checkOne(2,'q2',7000000,50000)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">VSL = $700 / (1/10,000)
+     = $700 × 10,000
+     = $7,000,000</div>
+      Interpretation: If 10,000 workers each accept $700 to face a 1-in-10,000 higher annual death risk, we expect one additional statistical death per year across that group. Their aggregate WTP to avoid that one death = 10,000 × $700 = $7 million. The VSL is not the value of any identified person's life — it is the aggregate marginal WTP to reduce the probability of anonymous deaths by one expected fatality. The EPA currently uses a VSL of approximately $7.4–12 million in regulatory analyses.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">An air quality regulation is projected to reduce annual premature mortality by 200 statistical lives. Using a VSL of $10 million, what are the monetized mortality benefits of the regulation?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q3" value="a"> $10 million — one identified life is saved.</label></li>
+      <li><label><input type="radio" name="q3" value="b"> $200 million — using VSL × number of statistical lives at risk.</label></li>
+      <li><label><input type="radio" name="q3" value="c"> $2 billion — 200 lives × $10 million per statistical life.</label></li>
+      <li><label><input type="radio" name="q3" value="d"> Cannot be determined without knowing the ages of those who would die.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(3,'c')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">Mortality benefits = 200 lives × $10,000,000/life = $2,000,000,000</div>
+      $2 billion. This is why VSL is so consequential in regulatory BCA. The Clean Air Act rules for PM2.5 and ozone generate hundreds of billions of dollars in annual mortality benefits using this approach — often exceeding all other benefit categories combined. Critics note that VSL estimates reflect the preferences of current workers (often relatively healthy, working-age adults) and may not apply to elderly or vulnerable populations who bear much of the mortality burden from air pollution.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">In contingent valuation studies, respondents often report much higher <strong>willingness to accept (WTA)</strong> compensation for giving up a good than their <strong>willingness to pay (WTP)</strong> to acquire the same good. This gap is economically significant because:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q4" value="a"> WTA and WTP should theoretically be equal for all normal goods, so any gap is a sign of survey error.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> Environmental BCA typically uses WTP (Kaldor-Hicks framework), which may understate true values — while WTA, though conceptually valid for those who bear losses, is often dismissed as too large to use.</label></li>
+      <li><label><input type="radio" name="q4" value="c"> WTP is always larger than WTA for environmental goods due to income effects.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> Both measures are equivalent when the good being valued is a public good.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      Standard welfare theory predicts WTA ≈ WTP for small income effects. But for environmental goods with no close substitutes, WTA/WTP ratios of 3:1 to 10:1 are common in the literature (Horowitz and McConnell 2002). Possible explanations: loss aversion (Kahneman and Tversky), endowment effects, and the idea that people view relinquishing an entitlement differently from not acquiring one. BCA almost universally uses WTP, partly for practical consistency and partly because WTA responses are harder to interpret credibly. This is a known limitation: policies that impose losses on communities may be undervalued if only WTP is used.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A researcher wants to value the biodiversity benefits of protecting a stretch of the Skagit River in Washington but cannot afford a new primary valuation study. She finds a travel cost study of a similar salmon river in Oregon and adjusts its estimates for local differences in visitation and demographics. This approach is called:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> Hedonic pricing — using property value differences to infer river value.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> Benefit transfer — applying value estimates from an existing study to a new policy context.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Contingent valuation — asking local residents their WTP in a survey.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> The travel cost method — using trips to the Skagit River to estimate its value.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      Benefit transfer is the practice of applying value estimates from an existing "study site" to a new "policy site." It is widely used because primary valuation studies are expensive and time-consuming. The risk is that site-specific factors (ecosystem type, substitute sites, population demographics, baseline conditions) differ between the study and policy sites, introducing error. Best practice is to transfer a benefit function (a statistical model) rather than just a point estimate, adjusting for observable differences. Benefit transfer errors can be large — studies find transfers can be off by 20–50% or more — but it is often the only practical option.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3><p id="score-msg"></p>
+</div>
+</div>
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkOne(num,inputId,correct,tol){const raw=document.getElementById(inputId).value.trim().replace(/[$,\s]/g,'');const val=parseFloat(raw);const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');if(isNaN(val)){alert('Enter a number.');return;}fb.style.display='block';btn.disabled=true;document.getElementById(inputId).disabled=true;if(Math.abs(val-correct)<=tol){fb.className='feedback correct';fb.innerHTML='✓ Correct! VSL = $'+correct.toLocaleString()+'.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite. VSL = wage premium ÷ Δrisk = $700 ÷ (1/10,000).';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 5 problems completed.';document.getElementById('score-msg').textContent='VSL is the largest single line item in most air quality BCA studies — understanding how it\'s derived makes those benefit estimates interpretable.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>

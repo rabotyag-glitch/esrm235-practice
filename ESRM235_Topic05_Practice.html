@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 5 Practice: The Coase Theorem</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-note { font-family: Arial, sans-serif; font-size: 0.75rem; color: #2E6096; background: #e8f0fb; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 260px; }
+  .num-row input[type=text] { width: 120px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 5 Practice: The Coase Theorem</h2>
+  <p>5 problems · Scenario analysis and conceptual reasoning</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<!-- P1 -->
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">The Coase Theorem states that if property rights are clearly defined and bargaining is costless, private negotiation will produce an efficient outcome:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q1" value="a"> Only if the rights are assigned to the party who suffers the externality.</label></li>
+      <li><label><input type="radio" name="q1" value="b"> Regardless of who initially holds the property rights.</label></li>
+      <li><label><input type="radio" name="q1" value="c"> Only when the number of affected parties is large enough to create market pressure.</label></li>
+      <li><label><input type="radio" name="q1" value="d"> Only if government sets the correct Pigouvian tax first.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(1,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      This is the core claim: efficiency is independent of the initial assignment of property rights, as long as bargaining is costless and rights are well-defined. Who holds the rights determines the <em>distribution</em> of gains — not whether the efficient outcome is reached. As the notes show, whether Paul or Walter holds the right to quiet/party, negotiation leads to the same efficient outcome.
+    </div>
+  </div>
+</div>
+
+<!-- P2 -->
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Scenario Analysis</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">Paul values a party at $100 (his net gain). Walter suffers $200 in noise damage from the party. <strong>Walter holds the right to quiet</strong> — Paul cannot hold a party without Walter's consent.</div>
+      What is the efficient outcome, and will bargaining produce it?
+    </div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q2" value="a"> The party occurs. Walter can be paid enough to accept it, making both better off.</label></li>
+      <li><label><input type="radio" name="q2" value="b"> No party. Walter will not agree to any payment from Paul — Paul cannot afford to outbid Walter's $200 loss with only $100 to offer.</label></li>
+      <li><label><input type="radio" name="q2" value="c"> No party. The efficient outcome happens automatically because Walter holds the right, so no negotiation is needed.</label></li>
+      <li><label><input type="radio" name="q2" value="d"> The party occurs. Paul has a legal right to hold it regardless of Walter's rights.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(2,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      NSB of the party = $100 benefit − $200 damage = −$100. The efficient outcome is <em>no party</em>. Since Walter holds the right to quiet, Paul would need Walter's consent. Paul can offer at most $100 (his full gain). Walter needs at least $200 to be made whole. No mutually agreeable price exists — no party. The efficient outcome is achieved, consistent with the Coase Theorem. The initial assignment of rights matters here for distribution: Walter bears no cost because he holds the rights.
+    </div>
+  </div>
+</div>
+
+<!-- P3 -->
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Scenario Analysis + Calculation</span><span class="problem-note">Same scenario, different rights</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">Same setup: Paul's party value = $100, Walter's damage = $200. Now <strong>Paul holds the right to party</strong> — he can hold it by default. Walter must negotiate to stop the party.</div>
+      (a) Will a deal be struck? (b) What is the range of payments Walter could offer Paul to cancel the party that both would accept?
+    </div>
+    <ul class="choices" style="margin-bottom:12px;">
+      <li><label><input type="radio" name="q3a" value="a"> No deal — Paul prefers to hold the party regardless.</label></li>
+      <li><label><input type="radio" name="q3a" value="b"> Yes, a deal will be struck — Walter will pay Paul to cancel.</label></li>
+      <li><label><input type="radio" name="q3a" value="c"> It depends on how much Walter values his sleep that night.</label></li>
+    </ul>
+    <div class="num-row"><label>Minimum Paul would accept: $</label><input type="text" id="q3b" placeholder="lower bound"></div>
+    <div class="num-row"><label>Maximum Walter would pay: $</label><input type="text" id="q3c" placeholder="upper bound"></div>
+    <button class="btn-check" onclick="checkP3()">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      (a) Yes — a deal will be struck. The efficient outcome is no party (NSB = −$100), and there are gains from trade available from canceling it.<br><br>
+      Bargaining range: Paul will cancel only if paid more than his party value: <strong>payment > $100</strong>. Walter will pay up to his damage avoided: <strong>payment ≤ $200</strong>. Any payment between $100 and $200 is mutually agreeable.<br><br>
+      <div class="math-block">Bargaining range: $100 < payment < $200</div>
+      The efficient outcome — no party — is again achieved, but now Walter bears the cost (pays between $100–$200), while Paul is compensated. The same efficiency, different distribution.
+    </div>
+  </div>
+</div>
+
+<!-- P4 -->
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">Which of the following is the <strong>most important real-world limitation</strong> of the Coase Theorem for major environmental problems like climate change?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q4" value="a"> Property rights can never be clearly defined for environmental goods.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> Transaction costs are prohibitively high when many parties are involved — billions of emitters and billions of affected people cannot practically negotiate.</label></li>
+      <li><label><input type="radio" name="q4" value="c"> Governments always prefer Pigouvian taxes over private solutions.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> The Coase Theorem only applies when one party causes harm to exactly one other party.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      The Coase Theorem requires zero (or very low) transaction costs. In bilateral cases — two neighbors, one factory and one affected community — negotiation may be feasible. But climate change involves billions of emitters globally and billions of affected people across generations. Negotiating efficient agreements at that scale is practically impossible. Transaction costs are enormous: information costs, coordination costs, enforcement costs. This is why climate change is a canonical case for government intervention, not private bargaining.
+    </div>
+  </div>
+</div>
+
+<!-- P5 -->
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A factory upstream discharges effluent that reduces fish yields for a commercial fishery downstream. There are only two parties. Transaction costs are low and both parties have good lawyers.</div>
+      According to Coase, the efficient outcome will be reached:
+    </div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> Only if the fishery sues the factory and wins the right to clean water.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> Only if the government taxes the factory at the correct Pigouvian rate.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Regardless of whether the factory or the fishery holds the property right, as long as they can negotiate freely.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> Only if both parties agree to binding arbitration administered by the EPA.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'c')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      With just two parties and low transaction costs, the conditions for the Coase Theorem are met. If the fishery holds the right to clean water, the factory must either clean up or compensate — negotiation leads to the efficient level of discharge. If the factory holds the right to pollute, the fishery can pay the factory to reduce discharge, again arriving at efficiency. The legal allocation determines who pays whom, but not whether the efficient outcome is reached.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3><p id="score-msg"></p>
+</div>
+</div>
+
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkP3(){
+  const selA=document.querySelector('input[name="q3a"]:checked');
+  const vB=parseFloat(document.getElementById('q3b').value.trim().replace(/[$,\s]/g,''));
+  const vC=parseFloat(document.getElementById('q3c').value.trim().replace(/[$,\s]/g,''));
+  if(!selA||isNaN(vB)||isNaN(vC)){alert('Complete all three parts.');return;}
+  const fb=document.getElementById('fb-3'),btn=document.querySelector('#card-3 .btn-check');
+  fb.style.display='block';btn.disabled=true;
+  document.querySelectorAll('input[name="q3a"]').forEach(r=>r.disabled=true);
+  document.getElementById('q3b').disabled=true;document.getElementById('q3c').disabled=true;
+  const okA=selA.value==='b', okB=Math.abs(vB-100)<=2, okC=Math.abs(vC-200)<=2;
+  if(okA&&okB&&okC){fb.className='feedback correct';fb.innerHTML='✓ Correct! A deal is struck; bargaining range is $100–$200.';document.getElementById('card-3').classList.add('solved');}
+  else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite.'+((!okA)?' Reconsider whether a deal occurs.':'')+((!okB)?' The minimum Paul accepts equals his party value.':'')+((!okC)?' The maximum Walter pays equals his damage avoided.':'');}
+  document.getElementById('sol-btn-3').style.display='inline-block';answered.add(3);updateProgress();
+}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 5 problems completed.';document.getElementById('score-msg').textContent='Key insight: Coase tells us property rights matter for distribution, not just efficiency. Transaction costs explain when government intervention is necessary.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>

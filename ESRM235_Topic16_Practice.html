@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 16 Practice: Sustainability, Growth, and the Anthropocene</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner h3 span { font-size: 1rem; display: block; margin-top: 4px; opacity: 0.85; font-weight: normal; }
+  .score-banner p { opacity: 0.9; font-style: italic; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 16 Practice: Sustainability, Growth, and the Anthropocene</h2>
+  <p>5 problems · Brundtland, weak/strong sustainability, Hartwick rule, genuine savings</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">The Brundtland Commission (1987) defined sustainable development as "meeting the needs of present generations without compromising the ability of future generations to meet their own needs." In economic terms, this definition most closely maps to:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q1" value="a"> Zero growth — any increase in current consumption necessarily depletes future resources.</label></li>
+      <li><label><input type="radio" name="q1" value="b"> Non-declining well-being over time — each generation should be at least as well off as the one before, which requires maintaining productive capacity (capital in its broadest sense).</label></li>
+      <li><label><input type="radio" name="q1" value="c"> Equal distribution of resources across all current people, regardless of future implications.</label></li>
+      <li><label><input type="radio" name="q1" value="d"> Preserving every natural resource stock at its current level regardless of the development needs of poorer countries.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(1,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      The Brundtland definition focuses on <em>non-declining well-being</em> across generations — the ability to meet needs. This is not the same as zero growth (option a) or frozen resource stocks (option d). As the notes emphasize, "sustaining misery is not sustainability." A developing country with minimal natural capital but growing human and physical capital may be perfectly consistent with the Brundtland standard. The economic operationalization requires defining and measuring what "capital" means — which leads to the weak vs. strong sustainability debate.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">Country A is an oil-exporting nation. It extracts and sells oil, but invests all royalty revenues in roads, schools, hospitals, and human capital — maintaining its total capital stock (physical + human + natural capital) roughly constant over time.</div>
+      <div class="context">Country B extracts oil and distributes the revenues as current consumption, investing nothing. Its total capital stock declines with each barrel extracted.</div>
+      Which country satisfies the <strong>Hartwick Rule</strong>?
+    </div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q2" value="a"> Country B — it maximizes current welfare by consuming resource rents rather than reinvesting them.</label></li>
+      <li><label><input type="radio" name="q2" value="b"> Country A — it reinvests resource rents (scarcity royalties) into reproducible capital, maintaining productive capacity for future generations.</label></li>
+      <li><label><input type="radio" name="q2" value="c"> Neither — the Hartwick Rule requires preserving natural capital specifically, not substituting human or physical capital for it.</label></li>
+      <li><label><input type="radio" name="q2" value="d"> Both — extracting and selling oil is inherently sustainable because market prices reflect true scarcity.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(2,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      The Hartwick Rule (1977) states that investing resource rents (the user cost / scarcity royalty from non-renewable resources) in reproducible capital maintains constant consumption indefinitely under certain conditions. Country A follows this rule — substituting manufactured and human capital for depleted natural capital. Country B depletes its capital base. This is the "<em>weak sustainability</em>" framework: it permits substitution between natural and human/physical capital, as long as total productive capacity is maintained. <strong>Strong sustainability</strong> would require preserving natural capital itself — rejecting the substitution — arguing that some natural capital is irreplaceable (biodiversity, stable climate, clean water).
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">The <strong>genuine savings</strong> indicator adjusts GDP-based measures of national saving by adding human capital investment and subtracting natural capital depletion and pollution damages. A country with positive GDP growth but persistently <strong>negative genuine savings</strong> is:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q3" value="a"> Sustainable — GDP growth means the economy is expanding.</label></li>
+      <li><label><input type="radio" name="q3" value="b"> Consuming its productive base — it is drawing down capital faster than it is building it, which is unsustainable in the long run under the Hartwick framework.</label></li>
+      <li><label><input type="radio" name="q3" value="c"> Following strong sustainability principles by prioritizing current consumption.</label></li>
+      <li><label><input type="radio" name="q3" value="d"> Maximizing social welfare — present generations are prioritized over future ones.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(3,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      Genuine savings (also called "adjusted net savings") is the World Bank's operationalization of the Hartwick Rule. Positive genuine savings → sustainable path (broadly). Negative genuine savings → the country is liquidating its capital base — consuming the principal rather than the interest. GDP growth can coexist with negative genuine savings if resource depletion exceeds investment. Several oil- and mineral-dependent economies in sub-Saharan Africa and the Middle East have shown negative genuine savings for extended periods, consistent with diminishing long-run prospects despite current GDP growth.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">The Solow growth model attributes much of historical economic growth to the "Solow residual" — total factor productivity growth — rather than capital or labor accumulation alone. Why does this matter for the "limits to growth" debate?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q4" value="a"> It confirms that growth must eventually stop because the residual is bounded by physical limits.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> It suggests that economic growth and material throughput can decouple — output can grow through better ideas and organization without proportional increases in resource use.</label></li>
+      <li><label><input type="radio" name="q4" value="c"> It proves that natural resources are irrelevant to economic production.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> It shows that GDP is the correct measure of well-being, validating continued growth as a policy goal.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      The Solow residual (roughly 50–80% of observed growth in developed economies) reflects improvements in how inputs are combined — knowledge, institutions, organizational efficiency. Unlike physical capital, knowledge is non-rival (my using an idea doesn't prevent you from using it) and potentially boundless. This is the economic basis for cautious optimism about decoupling: if productivity growth can substitute for material inputs, indefinite improvement in human well-being doesn't require indefinite growth in resource extraction. AI is the current leading example — it operates primarily through the residual. This doesn't guarantee sustainability; it means the crude "growth = resource use" equation is too simple.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice — Synthesis</span></div>
+  <div class="problem-body">
+    <div class="problem-q">Which of the following best describes the key tension between <strong>weak</strong> and <strong>strong</strong> sustainability that this course has prepared you to evaluate?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> Weak sustainability focuses on economic growth; strong sustainability focuses on environmental protection — they are completely incompatible.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> Weak sustainability permits substitution of natural capital with human/physical capital (total capital maintained); strong sustainability insists some natural capital is irreplaceable — the debate turns on whether substitution is feasible and ethical for critical ecosystem functions.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Strong sustainability requires GDP growth above a threshold; weak sustainability allows for declining GDP.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> The distinction is purely semantic — both frameworks recommend identical policies in practice.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      The weak/strong sustainability distinction is one of the deepest debates in environmental economics. Weak sustainability (Solow, Hartwick): total capital — natural + human + physical — must not decline. Substituting manufactured for natural capital is acceptable as long as productive capacity is maintained. Strong sustainability (Daly, Costanza): natural capital provides life-support services (stable climate, biodiversity, clean water, pollination) that manufactured capital cannot replace. Destroying the Amazon and investing the proceeds in roads or universities doesn't substitute for the ecosystem services lost. The debate is empirical (can we actually substitute?) and ethical (should we?). The answer probably varies by type of natural capital: some is highly substitutable (timber from forests), some is not (species extinction, stable climate). This course has given you the tools to evaluate those claims rather than accept them on faith.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"><span id="score-sub"></span></h3>
+  <p id="score-msg"></p>
+</div>
+</div>
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 16 topic exercises complete.';document.getElementById('score-sub').textContent='You\'ve worked through the full arc of environmental economics.';document.getElementById('score-msg').textContent='From Pareto efficiency to planetary boundaries — the same tools of marginal analysis, incentives, and welfare measurement connect every topic.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>

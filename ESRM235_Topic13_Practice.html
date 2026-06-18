@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 13 Practice: Discounting, NPV, and Project Selection</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-note { font-family: Arial, sans-serif; font-size: 0.75rem; color: #2E6096; background: #e8f0fb; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 240px; }
+  .num-row input[type=text] { width: 130px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  table.proj { border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 0.9rem; margin: 10px 0; }
+  table.proj th { background: #2E6096; color: white; padding: 7px 12px; text-align: center; }
+  table.proj td { padding: 6px 12px; text-align: center; border: 1px solid #dde3ed; }
+  table.proj tr:nth-child(even) td { background: #f0f4fa; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 13 Practice: Discounting, NPV, and Project Selection</h2>
+  <p>5 problems · Present value, NPV, BCR, and budget-constrained project ranking</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Calculation — Present Value</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A wetland restoration project will deliver <strong>$500</strong> in flood-protection benefits <strong>20 years</strong> from now. Use the formula PV = FV / (1 + r)^t.</div>
+      Calculate the present value at <strong>r = 5%</strong>. (Round to nearest cent. (1.05)²⁰ ≈ 2.6533)
+    </div>
+    <div class="num-row"><label>PV at r = 5% = $</label><input type="text" id="q1a" placeholder=""></div>
+    <div class="num-row"><label>Now recalculate at r = 2%: PV = $</label><input type="text" id="q1b" placeholder="(1.02²⁰ ≈ 1.4859)"></div>
+    <button class="btn-check" onclick="checkPV()">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">At r = 5%:  PV = $500 / 2.6533 = $188.45
+At r = 2%:  PV = $500 / 1.4859 = $336.49</div>
+      The same $500 future benefit is worth nearly twice as much at 2% as at 5%. Over long horizons the effect is even more dramatic: at 100 years, a dollar of future benefit is worth $0.008 at 5% but $0.37 at 1%. This sensitivity is why the Nordhaus-Stern discount rate debate has such large policy implications for climate economics.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Calculation — NPV</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A salmon habitat restoration project costs <strong>$1,000</strong> today (Year 0). It generates benefits of <strong>$400</strong> in Year 1 and <strong>$900</strong> in Year 2. Discount rate r = 10%.</div>
+      Calculate the <strong>NPV</strong>. Should the project be funded?<br>
+      <span style="font-size:0.9rem;font-family:Arial,sans-serif;color:#555;display:block;margin-top:5px;">NPV = −C₀ + B₁/(1+r) + B₂/(1+r)²</span>
+    </div>
+    <div class="num-row"><label>NPV = $</label><input type="text" id="q2" placeholder="(can be negative)"></div>
+    <button class="btn-check" onclick="checkNPV()">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">NPV = −$1,000 + $400/1.10 + $900/1.10²
+     = −$1,000 + $363.64 + $743.80
+     = +$107.44</div>
+      NPV &gt; 0 → fund the project. Every dollar invested returns about $1.11 in present-value terms. The project creates net social value of $107.44 per dollar invested. If instead r = 15%, NPV = −$1,000 + $347.83 + $680.59 = +$28.42 (still positive but smaller). At r = 20%, NPV would turn negative, and the project would fail the benefit-cost test.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Calculation — BCR and Project Ranking</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A conservation agency has a <strong>$20 million</strong> budget and four candidate projects. All NPVs are positive. The table shows each project's present value of costs and benefits.</div>
+      <table class="proj">
+        <tr><th>Project</th><th>PV Costs ($M)</th><th>PV Benefits ($M)</th></tr>
+        <tr><td>Wetland A</td><td>8</td><td>24</td></tr>
+        <tr><td>Forest B</td><td>12</td><td>30</td></tr>
+        <tr><td>Salmon C</td><td>5</td><td>18</td></tr>
+        <tr><td>Prairie D</td><td>6</td><td>15</td></tr>
+      </table>
+      Rank the projects by BCR and identify the optimal portfolio given the $20M budget. Which projects are funded?
+    </div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q3" value="a"> Wetland A + Forest B (highest NPVs: $16M and $18M).</label></li>
+      <li><label><input type="radio" name="q3" value="b"> Salmon C + Prairie D + Wetland A (ranked by BCR: 3.6, 2.5, 3.0 — best value per dollar; total cost = $19M).</label></li>
+      <li><label><input type="radio" name="q3" value="c"> All four projects — total cost $31M exceeds budget so fund by NPV rank.</label></li>
+      <li><label><input type="radio" name="q3" value="d"> Forest B only — largest single-project NPV at $18M.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(3,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      Compute BCR = PV Benefits / PV Costs:
+      <div class="math-block">Salmon C:  $18M / $5M  = 3.60  ← rank 1
+Wetland A: $24M / $8M  = 3.00  ← rank 2
+Prairie D:  $15M / $6M  = 2.50  ← rank 3
+Forest B:  $30M / $12M = 2.50  ← rank 4 (tied)</div>
+      Fund by BCR rank until budget exhausted:<br>
+      Salmon C ($5M) + Wetland A ($8M) + Prairie D ($6M) = $19M ≤ $20M ✓<br>
+      Adding Forest B would require $12M more — over budget. Total NPV = $13M + $16M + $9M = $38M.<br><br>
+      Choosing by NPV rank alone (Forest B + Wetland A = $20M exactly) yields NPV = $18M + $16M = $34M — $4M less. With budget constraints, BCR dominates NPV as the selection criterion.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A river dam project costs $50M today and generates $5M per year in flood-protection benefits in perpetuity. At r = 8%, the present value of a perpetuity is PV = Annual benefit / r. Should the project be funded?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q4" value="a"> Yes — $5M per year forever must exceed $50M.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> No — PV of benefits = $5M / 0.08 = $62.5M > $50M cost, so NPV = +$12.5M. The project should be funded.</label></li>
+      <li><label><input type="radio" name="q4" value="c"> No — PV of benefits = $5M / 0.08 = $62.5M, but this is less than the $50M cost once discounting is applied correctly.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> Cannot determine without knowing the dam's expected lifespan.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">PV of perpetuity = $5M / 0.08 = $62.5M
+NPV = $62.5M − $50M = +$12.5M  →  Fund</div>
+      At 8%, the stream of $5M annual benefits is worth $62.5M today — more than the $50M cost. Note how the discount rate matters: at r = 12%, PV = $5M / 0.12 = $41.7M &lt; $50M, and the project would fail the benefit-cost test. Long-lived infrastructure projects are very sensitive to the discount rate choice.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A climate mitigation policy costs $200 billion today and prevents damages of $400 billion that would otherwise occur in 50 years. At r = 5%, (1.05)⁵⁰ ≈ 11.47. Does the policy pass a NPV test?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> Yes — $400B in future benefits always exceeds $200B in current costs.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> No — PV of future benefits = $400B / 11.47 ≈ $34.9B, which is far less than $200B in costs. NPV is negative at this discount rate.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Yes — PV of benefits ≈ $34.9B, which exceeds $200B because discounting works in reverse.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> Cannot be determined — future damages from climate change are too uncertain to discount.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">PV of benefits = $400B / 11.47 ≈ $34.9B
+NPV = $34.9B − $200B = −$165.1B  →  Reject at r = 5%</div>
+      This is the crux of the discount rate debate in climate economics. At r = 5%, $400B in damages 50 years away is "worth" only $35B today — far below $200B in present costs. At r = 1%, PV = $400B / (1.01)⁵⁰ ≈ $400B / 1.645 ≈ $243B &gt; $200B, and the policy passes. The choice of discount rate can reverse a policy recommendation entirely. This is not a technical detail — it is the central normative question in long-horizon environmental BCA.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3><p id="score-msg"></p>
+</div>
+</div>
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkPV(){
+  const vA=parseFloat(document.getElementById('q1a').value.trim().replace(/[$,\s]/g,''));
+  const vB=parseFloat(document.getElementById('q1b').value.trim().replace(/[$,\s]/g,''));
+  const fb=document.getElementById('fb-1'),btn=document.querySelector('#card-1 .btn-check');
+  if(isNaN(vA)||isNaN(vB)){alert('Enter both values.');return;}
+  fb.style.display='block';btn.disabled=true;
+  document.getElementById('q1a').disabled=true;document.getElementById('q1b').disabled=true;
+  const okA=Math.abs(vA-188.45)<=1.5, okB=Math.abs(vB-336.49)<=2;
+  if(okA&&okB){fb.className='feedback correct';fb.innerHTML='✓ Correct! $188.45 at 5%, $336.49 at 2%.';document.getElementById('card-1').classList.add('solved');}
+  else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite.'+((!okA)?' At 5%: $500 / 2.6533 = ?':'')+((!okB)?' At 2%: $500 / 1.4859 = ?':'');}
+  document.getElementById('sol-btn-1').style.display='inline-block';answered.add(1);updateProgress();
+}
+function checkNPV(){
+  const raw=document.getElementById('q2').value.trim().replace(/[$,\s]/g,'');
+  const val=parseFloat(raw);
+  const fb=document.getElementById('fb-2'),btn=document.querySelector('#card-2 .btn-check');
+  if(isNaN(val)){alert('Enter a number.');return;}
+  fb.style.display='block';btn.disabled=true;document.getElementById('q2').disabled=true;
+  if(Math.abs(val-107.44)<=3){fb.className='feedback correct';fb.innerHTML='✓ Correct! NPV = +$107.44 → fund.';document.getElementById('card-2').classList.add('solved');}
+  else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite. NPV = −$1,000 + $400/1.1 + $900/1.21.';}
+  document.getElementById('sol-btn-2').style.display='inline-block';answered.add(2);updateProgress();
+}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 5 problems completed.';document.getElementById('score-msg').textContent='Problem 5 connects discounting directly back to climate economics — a single parameter determines whether the most important environmental policy of our time pencils out.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>

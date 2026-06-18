@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 9 Practice: Cost-Efficiency and Incentive-Based Policy</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-note { font-family: Arial, sans-serif; font-size: 0.75rem; color: #2E6096; background: #e8f0fb; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 240px; }
+  .num-row input[type=text] { width: 120px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 9 Practice: Cost-Efficiency and Incentive-Based Policy</h2>
+  <p>5 problems · Problems 1–2 are linked · Includes a WA cap-and-trade application</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Calculation</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">Two coal plants together must reduce SO₂ emissions by <strong>6 tons/day</strong>. Plant A (older, less efficient scrubbers): MAC = <strong>$1,000/ton</strong>. Plant B (newer): MAC = <strong>$300/ton</strong>. A uniform standard requires each plant to abate <strong>3 tons</strong>.</div>
+      Calculate total abatement cost under the <strong>uniform standard</strong>.
+    </div>
+    <div class="num-row"><label>Total cost, uniform standard = $</label><input type="text" id="q1" placeholder="per day"></div>
+    <button class="btn-check" onclick="checkOne(1,'q1',3900,10)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      <div class="math-block">Plant A: 3 tons × $1,000/ton = $3,000
+Plant B: 3 tons × $300/ton  = $900
+Total cost = $3,900/day</div>
+      The uniform standard ignores the large difference in abatement costs. Plant A is forced to abate at three times the cost of Plant B for the same tons reduced.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Calculation</span><span class="problem-note">Uses Problem 1 setup</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      Under the <strong>cost-efficient allocation</strong>, minimize total cost by concentrating abatement at the cheaper plant. Plant B can abate up to 4 tons; Plant A handles the rest of the 6-ton target. Calculate total cost and the <strong>savings</strong> versus the uniform standard.
+    </div>
+    <div class="num-row"><label>Cost-efficient total cost = $</label><input type="text" id="q2a" placeholder="per day"></div>
+    <div class="num-row"><label>Savings vs. uniform standard = $</label><input type="text" id="q2b" placeholder="per day"></div>
+    <button class="btn-check" onclick="checkTwo(2,'q2a',3200,10,'q2b',700,10)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      Abate as much as possible at Plant B (cheaper), then fill the remainder at Plant A:
+      <div class="math-block">Plant B abates 4 tons (its maximum): 4 × $300 = $1,200
+Plant A abates 2 tons (remainder): 2 × $1,000 = $2,000
+Total cost = $3,200/day</div>
+      <div class="math-block">Savings = $3,900 − $3,200 = $700/day (≈18%)</div>
+      Note that MAC_A ($1,000) ≠ MAC_B ($300) at this solution — with constant MACs, full cost-efficiency means abating entirely at the cheaper source until its capacity is exhausted. With <em>increasing</em> MACs (the typical case), the equimarginal condition MAC_A = MAC_B applies.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">Under a <strong>cap-and-trade</strong> system covering the two plants in Problems 1–2, the total cap is set at 6-ton reduction. Permits are allocated equally (3 permits each for unabated tons). Which direction will permit trades flow at equilibrium, and why?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q3" value="a"> Plant A sells permits to Plant B — A has higher MAC and prefers to sell its abatement obligation.</label></li>
+      <li><label><input type="radio" name="q3" value="b"> Plant B sells permits to Plant A — B can abate cheaply, so it over-abates and sells its surplus permits to A, which prefers to buy rather than abate at $1,000/ton.</label></li>
+      <li><label><input type="radio" name="q3" value="c"> No trades occur — each plant simply meets its own 3-ton obligation.</label></li>
+      <li><label><input type="radio" name="q3" value="d"> The government distributes additional permits to ensure both plants achieve zero emissions.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(3,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      Plant B faces MAC = $300/ton. Any permit priced above $300 is worth buying (for Plant A) and worth selling (for Plant B). Plant A faces MAC = $1,000/ton — it will pay up to $1,000 for each ton it doesn't have to abate itself. Permit price settles between $300 and $1,000. Plant B abates more than its assigned 3 tons and sells the extra permits to Plant A, which abates less than 3 tons and buys permits to cover the gap. This replicates the cost-efficient allocation through voluntary exchange.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A <strong>carbon tax</strong> and a <strong>cap-and-trade</strong> system are both cost-efficient policy instruments. What is the key practical difference between them?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q4" value="a"> A carbon tax fixes the quantity of emissions; cap-and-trade fixes the price.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> A carbon tax fixes the price of emissions (certain cost, uncertain quantity); cap-and-trade fixes the quantity (certain environmental outcome, uncertain cost).</label></li>
+      <li><label><input type="radio" name="q4" value="c"> Cap-and-trade raises government revenue; a carbon tax does not.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> A carbon tax applies only to large firms; cap-and-trade covers all emitters equally.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      This price-vs.-quantity distinction (Weitzman 1974) is fundamental. Under a carbon tax, firms face a certain marginal cost of emissions but the total quantity of reductions is uncertain (depends on how firms respond). Under cap-and-trade, the total quantity is guaranteed by the cap, but the permit price fluctuates with market conditions. Which instrument is preferable depends on the shape of the damage and cost curves — if damages are steep and threshold-sensitive (as with some climate tipping points), quantity certainty matters more. Both are cost-efficient: they achieve any given target at minimum cost because they equalize marginal abatement costs across all sources.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Applied — Washington State</span></div>
+  <div class="problem-body">
+    <div class="problem-q">Washington State's Climate Commitment Act (CCA), launched in 2023, is a cap-and-trade program covering about 75% of the state's GHG emissions. Permit prices have fluctuated but averaged roughly $30–50/ton CO₂. Which of the following is the most accurate economic interpretation of the permit price?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> The average cost per ton of CO₂ removed from the atmosphere by the state.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> The marginal abatement cost at the equilibrium allocation — the price at which the last (most expensive) ton of required abatement is just worth undertaking.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> The social cost of carbon — the full present value of damages from one ton of CO₂.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> The government's estimate of the Pigouvian tax needed to achieve zero emissions in Washington.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      The permit price in any cap-and-trade system equals the equilibrium marginal abatement cost — the cost of reducing the last ton of emissions at the least-cost firm still required to abate. It is determined by supply and demand for permits, not set by government. It is not the social cost of carbon (SCC), which would typically be higher and represents the full present value of climate damages — the Pigouvian ideal. The WA CCA cap sets the environmental target; the permit price reveals what abatement costs in the current period. If the cap tightens over time (as planned), permit prices rise.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3><p id="score-msg"></p>
+</div>
+</div>
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkOne(num,inputId,correct,tol){const raw=document.getElementById(inputId).value.trim().replace(/[$,\s]/g,'');const val=parseFloat(raw);const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');if(isNaN(val)){alert('Enter a number.');return;}fb.style.display='block';btn.disabled=true;document.getElementById(inputId).disabled=true;if(Math.abs(val-correct)<=tol){fb.className='feedback correct';fb.innerHTML='✓ Correct! $'+correct.toLocaleString()+'/day.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function checkTwo(num,idA,cA,tA,idB,cB,tB){const vA=parseFloat(document.getElementById(idA).value.trim().replace(/[$,\s]/g,'')),vB=parseFloat(document.getElementById(idB).value.trim().replace(/[$,\s]/g,''));const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');if(isNaN(vA)||isNaN(vB)){alert('Enter both values.');return;}fb.style.display='block';btn.disabled=true;document.getElementById(idA).disabled=true;document.getElementById(idB).disabled=true;const okA=Math.abs(vA-cA)<=tA,okB=Math.abs(vB-cB)<=tB;if(okA&&okB){fb.className='feedback correct';fb.innerHTML='✓ Correct! Cost = $'+cA.toLocaleString()+'; savings = $'+cB.toLocaleString()+'.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite.'+((!okA)?' Recheck total cost: Plant B abates 4 tons, Plant A abates 2.':'')+((!okB)?' Savings = Uniform cost − Efficient cost.':'');}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 5 problems completed.';document.getElementById('score-msg').textContent='The equimarginal principle is the engine of both cap-and-trade and carbon taxes — different instruments, same efficiency logic.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>

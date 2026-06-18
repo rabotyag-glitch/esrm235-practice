@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 2 Practice: NSB Maximization and the Equimarginal Principle</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .problem-q .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s, border-color 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 220px; }
+  .num-row input[type=text] { width: 120px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; transition: background 0.15s; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-solution:hover { background: #f0f4fa; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math { font-family: "Courier New", monospace; background: #edf2fb; padding: 5px 10px; border-radius: 4px; display: inline-block; margin: 3px 0; font-size: 0.92rem; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+  table.data-table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.92rem; font-family: Arial, sans-serif; }
+  table.data-table th { background: #2E6096; color: white; padding: 7px 12px; text-align: center; }
+  table.data-table td { padding: 6px 12px; text-align: center; border: 1px solid #dde3ed; }
+  table.data-table tr:nth-child(even) td { background: #f0f4fa; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 2 Practice: NSB Maximization and the Equimarginal Principle</h2>
+  <p>5 problems · Numerical and conceptual · Show all steps</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+
+<div class="container">
+
+<!-- ── Problem 1 ── -->
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Calculation — Finding X*</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">Total social benefits of SO₂ abatement are <strong>TB(A) = 100A − 2A²</strong> and total social costs are <strong>TC(A) = A²</strong>, where A is abatement in million tons per year.</div>
+      Find the optimal abatement level <strong>A*</strong> by setting MSB = MSC. (Enter a whole number.)
+    </div>
+    <div class="num-row">
+      <label>Optimal abatement A* =</label>
+      <input type="text" id="q1-input" placeholder="tons (millions)">
+    </div>
+    <button class="btn-check" onclick="checkNum(1, 100/6, 0.5)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      Take derivatives to get marginal functions:<br>
+      <div class="math-block">MSB = dTB/dA = 100 − 4A
+MSC = dTC/dA = 2A</div>
+      Set MSB = MSC and solve:<br>
+      <div class="math-block">100 − 4A = 2A
+100 = 6A
+A* = 100/6 ≈ 16.67 million tons</div>
+      At A* = 100/6, the marginal benefit of another ton of abatement exactly equals its marginal cost. Any less abatement leaves beneficial reductions on the table; any more abatement costs more than it is worth.
+    </div>
+  </div>
+</div>
+
+<!-- ── Problem 2 ── -->
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">At the current level of pollution abatement, the marginal social benefit of one more ton of abatement is <strong>$65</strong> and the marginal social cost of that ton is <strong>$90</strong>.</div>
+      What should the regulator do to maximize net social benefit?
+    </div>
+    <ul class="choices" id="choices-2">
+      <li><label><input type="radio" name="q2" value="a"> Increase abatement — the additional benefit exceeds the additional cost.</label></li>
+      <li><label><input type="radio" name="q2" value="b"> Decrease abatement — the additional cost exceeds the additional benefit.</label></li>
+      <li><label><input type="radio" name="q2" value="c"> Keep abatement the same — this is the efficient level.</label></li>
+      <li><label><input type="radio" name="q2" value="d"> Cannot determine without knowing the total benefit and total cost functions.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(2,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      The marginal logic: each additional unit of abatement should be undertaken only if its benefit exceeds its cost. Here MSC ($90) &gt; MSB ($65), meaning the last ton of abatement costs more than it is worth. The regulator should <em>reduce</em> abatement until the two are equal.<br><br>
+      Think of it graphically: we are to the <em>right</em> of X*, where the MSC curve is above the MSB curve. Moving left (reducing abatement) increases NSB.
+    </div>
+  </div>
+</div>
+
+<!-- ── Problem 3 ── -->
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Calculation — Equimarginal Principle</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">Two power plants must together achieve <strong>60 tons</strong> of SO₂ abatement. Their marginal abatement cost functions are:<br>
+      Plant A: <strong>MAC_A = 3q_A</strong><br>
+      Plant B: <strong>MAC_B = q_B</strong><br>
+      where q_A and q_B are each plant's abatement in tons.</div>
+      To minimize total abatement cost, use the equimarginal principle (set MAC_A = MAC_B). Find the cost-minimizing allocation.
+    </div>
+    <div class="num-row">
+      <label>Plant A abatement q_A =</label>
+      <input type="text" id="q3a-input" placeholder="tons">
+    </div>
+    <div class="num-row">
+      <label>Plant B abatement q_B =</label>
+      <input type="text" id="q3b-input" placeholder="tons">
+    </div>
+    <button class="btn-check" onclick="checkTwoPart(3, 15, 45, 0.5)">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      Step 1 — Set MAC_A = MAC_B:
+      <div class="math-block">3q_A = q_B  →  q_B = 3q_A</div>
+      Step 2 — Apply the total abatement constraint:
+      <div class="math-block">q_A + q_B = 60
+q_A + 3q_A = 60
+4q_A = 60
+q_A = 15 tons,  q_B = 45 tons</div>
+      Step 3 — Verify: MAC_A = 3(15) = 45, MAC_B = 1(45) = 45. ✓ Both plants face the same marginal cost, so no further reallocation could reduce total cost.<br><br>
+      <em>Intuition:</em> Plant B has lower abatement costs, so it does most of the heavy lifting. If instead each plant abated 30 tons: MAC_A = 90, MAC_B = 30 — a large gap, signaling that shifting abatement from A to B would save money.
+    </div>
+  </div>
+</div>
+
+<!-- ── Problem 4 ── -->
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">In the workhorse NSB model, why does the marginal social benefit of abatement typically <strong>decline</strong> as abatement increases?</div>
+    <ul class="choices" id="choices-4">
+      <li><label><input type="radio" name="q4" value="a"> Abatement technology becomes more expensive at higher levels of cleanup.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> The most damaging units of pollution are eliminated first; later reductions remove less harmful emissions.</label></li>
+      <li><label><input type="radio" name="q4" value="c"> Regulators lose political support as abatement expands.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> Firms are legally required to reduce the easiest-to-control emissions first.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      This follows directly from how cumulative damages work: when baseline pollution is high, the first unit of abatement eliminates the emissions doing the <em>most</em> marginal damage. As abatement continues, remaining emissions are less harmful at the margin, so each additional ton of abatement yields smaller health and environmental gains.<br><br>
+      Formally: if total damage D(E) is convex in emissions E (damages rise at an increasing rate), then total benefits of abatement TB(A) = D(E₀) − D(E₀ − A) is concave in A (benefits rise at a decreasing rate), giving a declining MSB.
+    </div>
+  </div>
+</div>
+
+<!-- ── Problem 5 ── -->
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">The NSB-maximizing framework implies that the efficient level of pollution is:</div>
+    <ul class="choices" id="choices-5">
+      <li><label><input type="radio" name="q5" value="a"> Always zero — we should eliminate all pollution because any pollution causes harm.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> Always positive — because abatement costs are always too high to justify full cleanup.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Typically positive, because at 100% abatement the marginal cost of the last unit of cleanup almost always exceeds its marginal benefit.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> Whatever level the market naturally produces, since markets are always efficient.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'c')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      This is an important and sometimes counterintuitive insight. The efficient outcome balances marginal costs and benefits. At very high levels of abatement, MSC rises steeply (full cleanup is technically very expensive) while MSB falls (remaining emissions are less harmful at the margin). The intersection of MSB and MSC almost always occurs before zero emissions.<br><br>
+      This does <em>not</em> mean pollution is good — it means that the resources required to achieve zero emissions could produce more net social benefit if deployed elsewhere. Option (d) is wrong because unregulated markets typically overpollute due to externalities, which is the subject of Topics 4–5.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3>
+  <p id="score-msg"></p>
+</div>
+
+</div><!-- /container -->
+
+<script>
+const TOTAL = 5;
+let answered = new Set();
+
+function updateProgress() {
+  const n = answered.size;
+  document.getElementById('progressFill').style.width = (n / TOTAL * 100) + '%';
+  document.getElementById('progressLabel').textContent = n + ' / ' + TOTAL + ' answered';
+  if (n === TOTAL) showScore();
+}
+
+function checkMC(num, correct) {
+  const sel = document.querySelector('input[name="q' + num + '"]:checked');
+  if (!sel) { alert('Please select an answer first.'); return; }
+  const fb = document.getElementById('fb-' + num);
+  const btn = document.querySelector('#card-' + num + ' .btn-check');
+  fb.style.display = 'block'; btn.disabled = true;
+  document.querySelectorAll('input[name="q' + num + '"]').forEach(r => r.disabled = true);
+  if (sel.value === correct) {
+    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct.';
+    document.getElementById('card-' + num).classList.add('solved');
+  } else {
+    fb.className = 'feedback incorrect'; fb.innerHTML = '✗ Not quite — check the worked solution for the reasoning.';
+  }
+  document.getElementById('sol-btn-' + num).style.display = 'inline-block';
+  answered.add(num); updateProgress();
+}
+
+function checkNum(num, correct, tol) {
+  const raw = document.getElementById('q' + num + '-input').value.trim().replace(/[,\s]/g,'');
+  const val = parseFloat(raw);
+  const fb = document.getElementById('fb-' + num);
+  const btn = document.querySelector('#card-' + num + ' .btn-check');
+  if (isNaN(val)) { alert('Please enter a number.'); return; }
+  fb.style.display = 'block'; btn.disabled = true;
+  document.getElementById('q' + num + '-input').disabled = true;
+  if (Math.abs(val - correct) <= tol) {
+    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct! A* ≈ ' + correct.toFixed(2) + ' million tons.';
+    document.getElementById('card-' + num).classList.add('solved');
+  } else {
+    fb.className = 'feedback incorrect'; fb.innerHTML = '✗ Not quite. Hint: differentiate TB and TC to get MSB and MSC, then set them equal. See the worked solution.';
+  }
+  document.getElementById('sol-btn-' + num).style.display = 'inline-block';
+  answered.add(num); updateProgress();
+}
+
+function checkTwoPart(num, correctA, correctB, tol) {
+  const rawA = document.getElementById('q' + num + 'a-input').value.trim().replace(/[,\s]/g,'');
+  const rawB = document.getElementById('q' + num + 'b-input').value.trim().replace(/[,\s]/g,'');
+  const valA = parseFloat(rawA), valB = parseFloat(rawB);
+  const fb = document.getElementById('fb-' + num);
+  const btn = document.querySelector('#card-' + num + ' .btn-check');
+  if (isNaN(valA) || isNaN(valB)) { alert('Please enter both values.'); return; }
+  fb.style.display = 'block'; btn.disabled = true;
+  document.getElementById('q' + num + 'a-input').disabled = true;
+  document.getElementById('q' + num + 'b-input').disabled = true;
+  const okA = Math.abs(valA - correctA) <= tol, okB = Math.abs(valB - correctB) <= tol;
+  if (okA && okB) {
+    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct! q_A = ' + correctA + ' tons, q_B = ' + correctB + ' tons. Both plants face the same MAC at the optimum.';
+    document.getElementById('card-' + num).classList.add('solved');
+  } else {
+    fb.className = 'feedback incorrect';
+    fb.innerHTML = '✗ Not quite.' + (!okA ? ' Check q_A.' : '') + (!okB ? ' Check q_B.' : '') + ' Hint: set MAC_A = MAC_B and use the constraint q_A + q_B = 60.';
+  }
+  document.getElementById('sol-btn-' + num).style.display = 'inline-block';
+  answered.add(num); updateProgress();
+}
+
+function toggleSolution(num) {
+  const sol = document.getElementById('sol-' + num);
+  const btn = document.getElementById('sol-btn-' + num);
+  if (sol.style.display === 'block') { sol.style.display = 'none'; btn.textContent = 'Show Solution'; }
+  else { sol.style.display = 'block'; btn.textContent = 'Hide Solution'; }
+}
+
+function showScore() {
+  const banner = document.getElementById('score-banner');
+  banner.style.display = 'block';
+  document.getElementById('score-text').textContent = 'All 5 problems completed.';
+  document.getElementById('score-msg').textContent = 'The equimarginal principle is the engine of Topics 9 and 13 — make sure it is solid before proceeding.';
+  banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>

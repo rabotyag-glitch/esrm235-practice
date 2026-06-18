@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECON 235 — Topic 11 Practice: Non-Market Valuation I — TEV and Revealed Preference</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: #f4f6f9; color: #1a1a2e; line-height: 1.65; font-size: 16px; }
+  .page-header { background: #2E6096; color: white; padding: 28px 32px 22px; }
+  .page-header h1 { font-size: 1.35rem; font-weight: normal; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .page-header h2 { font-size: 1.7rem; font-weight: bold; }
+  .page-header p { margin-top: 8px; opacity: 0.85; font-size: 0.95rem; font-style: italic; }
+  .progress-bar-wrap { background: #1a3d6b; padding: 10px 32px; display: flex; align-items: center; gap: 14px; }
+  .progress-bar-track { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 4px; }
+  .progress-bar-fill { height: 100%; background: #7ec8e3; border-radius: 4px; transition: width 0.4s; width: 0%; }
+  .progress-label { color: white; font-size: 0.82rem; font-family: Arial, sans-serif; white-space: nowrap; min-width: 80px; text-align: right; }
+  .container { max-width: 820px; margin: 30px auto; padding: 0 20px 60px; }
+  .problem-card { background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 28px; overflow: hidden; border-top: 4px solid #2E6096; }
+  .problem-card.solved { border-top-color: #28a745; }
+  .problem-header { padding: 16px 24px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .problem-num { font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; color: #2E6096; text-transform: uppercase; letter-spacing: 0.08em; }
+  .problem-type { font-family: Arial, sans-serif; font-size: 0.75rem; color: #888; background: #f0f4fa; padding: 2px 8px; border-radius: 10px; }
+  .problem-body { padding: 12px 24px 20px; }
+  .problem-q { font-size: 1.05rem; margin-bottom: 16px; }
+  .context { background: #f7f9fc; border-left: 3px solid #2E6096; padding: 10px 14px; margin-bottom: 14px; border-radius: 0 4px 4px 0; font-size: 0.97rem; font-style: italic; }
+  .choices { list-style: none; }
+  .choices li { margin-bottom: 10px; }
+  .choices label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1.5px solid #dde3ed; transition: background 0.15s; }
+  .choices label:hover { background: #f0f4fa; border-color: #2E6096; }
+  .choices input[type=radio] { margin-top: 3px; flex-shrink: 0; accent-color: #2E6096; }
+  .num-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .num-row label { font-family: Arial, sans-serif; font-size: 0.92rem; min-width: 220px; }
+  .num-row input[type=text] { width: 130px; padding: 7px 11px; border: 1.5px solid #dde3ed; border-radius: 6px; font-size: 1rem; font-family: Georgia, serif; }
+  .btn-check { margin-top: 14px; padding: 9px 22px; background: #2E6096; color: white; border: none; border-radius: 6px; font-size: 0.95rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .btn-check:hover { background: #1a4f7a; }
+  .btn-check:disabled { background: #aaa; cursor: default; }
+  .btn-solution { margin-top: 10px; margin-left: 8px; padding: 9px 18px; background: white; color: #2E6096; border: 1.5px solid #2E6096; border-radius: 6px; font-size: 0.9rem; font-family: Arial, sans-serif; cursor: pointer; }
+  .feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-size: 0.97rem; display: none; }
+  .feedback.correct { background: #e9f7ef; border: 1px solid #a3d9b1; color: #1a5c2f; }
+  .feedback.incorrect { background: #fff3f3; border: 1px solid #f5b7b1; color: #7b241c; }
+  .solution-box { display: none; margin-top: 14px; padding: 14px 18px; background: #f7f9fc; border-radius: 6px; border: 1px solid #c8d6e8; font-size: 0.95rem; }
+  .solution-box strong.label { display: block; font-family: Arial, sans-serif; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: #2E6096; margin-bottom: 8px; }
+  .math-block { font-family: "Courier New", monospace; background: #edf2fb; padding: 8px 12px; border-radius: 4px; display: block; margin: 6px 0; font-size: 0.92rem; white-space: pre; }
+  .score-banner { display: none; background: #2E6096; color: white; border-radius: 8px; padding: 22px 28px; text-align: center; margin-top: 10px; }
+  .score-banner h3 { font-size: 1.5rem; margin-bottom: 6px; }
+  .score-banner p { opacity: 0.9; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>ESRM / ENVIR / ECON 235</h1>
+  <h2>Topic 11 Practice: Non-Market Valuation I — TEV and Revealed Preference</h2>
+  <p>5 problems · Total economic value taxonomy and revealed preference methods</p>
+</div>
+<div class="progress-bar-wrap">
+  <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 5 answered</div>
+</div>
+<div class="container">
+
+<div class="problem-card" id="card-1">
+  <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Classification</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A Pacific Northwest resident has never visited the old-growth forests of the Olympic Peninsula and has no plans to do so. Yet she donates $50/year to a conservation organization that protects those forests simply because she values knowing they exist. This is best classified as:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q1" value="a"> Direct use value — she benefits from the forest's existence.</label></li>
+      <li><label><input type="radio" name="q1" value="b"> Option value — she might visit someday.</label></li>
+      <li><label><input type="radio" name="q1" value="c"> Existence value — willingness to pay for the resource to exist, independent of any use.</label></li>
+      <li><label><input type="radio" name="q1" value="d"> Indirect use value — the forest provides ecosystem services she benefits from indirectly.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(1,'c')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
+    <div class="feedback" id="fb-1"></div>
+    <div class="solution-box" id="sol-1">
+      <strong class="label">Worked Solution</strong>
+      Existence value is willingness to pay simply to know a resource exists — with no planned use by anyone, including the person paying. It is a non-use value. The resident gains no direct or indirect benefit from the forest; her donation reflects genuine economic preferences that are independent of any interaction with the resource. Existence values are often large for charismatic ecosystems and species, and they can only be captured by stated preference methods (contingent valuation, choice experiments), since there is no market behavior to observe.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-2">
+  <div class="problem-header"><span class="problem-num">Problem 2</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A pharmaceutical company argues that a proposed mine should not destroy a remote rainforest because undiscovered plant compounds there may yield future medicines — citing the GLP-1 drugs (semaglutide/Ozempic), which drew on Gila monster venom chemistry. This argument invokes:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q2" value="a"> Bequest value — preserving the forest for future generations to enjoy.</label></li>
+      <li><label><input type="radio" name="q2" value="b"> Option value — preserving the possibility of future use (pharmaceutical discovery) that would be foreclosed by irreversible destruction.</label></li>
+      <li><label><input type="radio" name="q2" value="c"> Indirect use value — the forest currently provides pharmaceutical inputs to the economy.</label></li>
+      <li><label><input type="radio" name="q2" value="d"> Existence value — the forest is valuable regardless of any use.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(2,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(2)" style="display:none" id="sol-btn-2">Show Solution</button>
+    <div class="feedback" id="fb-2"></div>
+    <div class="solution-box" id="sol-2">
+      <strong class="label">Worked Solution</strong>
+      Option value is the willingness to pay to preserve the possibility of future use — especially when the resource destruction would be irreversible. The pharmaceutical argument is precisely this: mining would permanently close the option of discovering future medicines. Option values are particularly large when: (1) decisions are irreversible, (2) the future use is uncertain but plausible, and (3) the option cannot be recreated once lost. Biodiversity is the canonical option value case — every extinction permanently closes options we cannot even enumerate.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-3">
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Multiple Choice — Travel Cost</span></div>
+  <div class="problem-body">
+    <div class="problem-q">
+      <div class="context">A study estimates the value of Mount Rainier National Park using the travel cost method. Visitors from Seattle (60 miles away) make an average of 3 trips per year. Visitors from Portland (180 miles away) make 1 trip per year. Visitors from Spokane (300 miles away) make 0.3 trips per year.</div>
+      The travel cost method values the park by:
+    </div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q3" value="a"> Directly asking visitors how much they would pay to preserve the park.</label></li>
+      <li><label><input type="radio" name="q3" value="b"> Treating travel expenditures as a revealed-preference proxy for the park's value — inferring a demand curve from the relationship between visit costs and visitation rates.</label></li>
+      <li><label><input type="radio" name="q3" value="c"> Estimating the park's timber and mineral value using market prices.</label></li>
+      <li><label><input type="radio" name="q3" value="d"> Measuring how park visits affect nearby property values.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(3,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
+    <div class="feedback" id="fb-3"></div>
+    <div class="solution-box" id="sol-3">
+      <strong class="label">Worked Solution</strong>
+      The travel cost method (TCM) is a revealed preference technique — it uses observed behavior (trips taken at different travel costs) to infer value. People from farther away face higher costs and visit less; this variation traces out a demand curve for visits. Consumer surplus under that demand curve is an estimate of the park's recreation value. TCM captures <em>use</em> values only — it cannot measure existence, option, or bequest values (non-use values) because those don't generate observable travel behavior. Option (d) describes the hedonic pricing method.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-4">
+  <div class="problem-header"><span class="problem-num">Problem 4</span><span class="problem-type">Multiple Choice — Hedonic Pricing</span></div>
+  <div class="problem-body">
+    <div class="problem-q">A study regresses Seattle home sale prices on house characteristics (size, age, bedrooms) and neighborhood air quality (PM2.5 concentrations). It finds that a 1 µg/m³ improvement in air quality is associated with a $4,200 increase in home prices, controlling for all other factors. This is an application of:</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q4" value="a"> The travel cost method — people travel to cleaner neighborhoods.</label></li>
+      <li><label><input type="radio" name="q4" value="b"> Contingent valuation — households are asked their WTP for cleaner air.</label></li>
+      <li><label><input type="radio" name="q4" value="c"> Hedonic pricing — market prices for differentiated goods (houses) reveal implicit willingness to pay for environmental attributes bundled with those goods.</label></li>
+      <li><label><input type="radio" name="q4" value="d"> Benefit transfer — values from another study are applied to Seattle.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(4,'c')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(4)" style="display:none" id="sol-btn-4">Show Solution</button>
+    <div class="feedback" id="fb-4"></div>
+    <div class="solution-box" id="sol-4">
+      <strong class="label">Worked Solution</strong>
+      Hedonic pricing uses the variation in market prices for differentiated goods — most commonly housing — to identify implicit prices for characteristics that aren't separately traded. Houses are bundles: square footage, school quality, commute time, noise, air quality. By controlling for all other attributes statistically, the regression isolates what the market implicitly pays for cleaner air. The $4,200 estimate is the marginal implicit price of air quality in the Seattle housing market — a lower bound on WTP because it captures only localized capitalization effects and excludes non-use values.
+    </div>
+  </div>
+</div>
+
+<div class="problem-card" id="card-5">
+  <div class="problem-header"><span class="problem-num">Problem 5</span><span class="problem-type">Multiple Choice</span></div>
+  <div class="problem-body">
+    <div class="problem-q">The Total Economic Value (TEV) framework argues that non-use values (existence, bequest) are legitimate components of economic value even though no market transaction reveals them. What is the strongest justification for including them?</div>
+    <ul class="choices">
+      <li><label><input type="radio" name="q5" value="a"> Non-use values are always larger than use values and dominate benefit estimates.</label></li>
+      <li><label><input type="radio" name="q5" value="b"> People demonstrably sacrifice real resources — time, money — for resources they never use, revealing genuine preferences. Ignoring these values understates benefits and biases policy against environmental protection.</label></li>
+      <li><label><input type="radio" name="q5" value="c"> Non-use values are infinite and should always override cost considerations.</label></li>
+      <li><label><input type="radio" name="q5" value="d"> They can be precisely measured by surveys and therefore are more reliable than market-based estimates.</label></li>
+    </ul>
+    <button class="btn-check" onclick="checkMC(5,'b')">Check Answer</button>
+    <button class="btn-solution" onclick="toggleSolution(5)" style="display:none" id="sol-btn-5">Show Solution</button>
+    <div class="feedback" id="fb-5"></div>
+    <div class="solution-box" id="sol-5">
+      <strong class="label">Worked Solution</strong>
+      The core justification is consumer sovereignty: if people are willing to sacrifice real resources (donations to conservation groups, votes for environmental levies), those preferences are economically valid regardless of whether they reflect direct use. Excluding non-use values produces a systematic downward bias in benefit estimates — policies that are socially valuable look unjustifiable when the analysis only counts market-observable benefits. The landmark Exxon Valdez damage assessment, for instance, found that existence and passive-use values of the spilled-on ecosystems dwarfed the market value of affected fisheries. Option (c) and (d) are both wrong: non-use values are bounded and often uncertain, but real.
+    </div>
+  </div>
+</div>
+
+<div class="score-banner" id="score-banner">
+  <h3 id="score-text"></h3><p id="score-msg"></p>
+</div>
+</div>
+<script>
+const TOTAL=5; let answered=new Set();
+function updateProgress(){const n=answered.size;document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';document.getElementById('progressLabel').textContent=n+' / '+TOTAL+' answered';if(n===TOTAL)showScore();}
+function checkMC(num,correct){const sel=document.querySelector('input[name="q'+num+'"]:checked');if(!sel){alert('Select an answer.');return;}const fb=document.getElementById('fb-'+num),btn=document.querySelector('#card-'+num+' .btn-check');fb.style.display='block';btn.disabled=true;document.querySelectorAll('input[name="q'+num+'"]').forEach(r=>r.disabled=true);if(sel.value===correct){fb.className='feedback correct';fb.innerHTML='✓ Correct.';document.getElementById('card-'+num).classList.add('solved');}else{fb.className='feedback incorrect';fb.innerHTML='✗ Not quite — see the worked solution.';}document.getElementById('sol-btn-'+num).style.display='inline-block';answered.add(num);updateProgress();}
+function toggleSolution(num){const sol=document.getElementById('sol-'+num),btn=document.getElementById('sol-btn-'+num);if(sol.style.display==='block'){sol.style.display='none';btn.textContent='Show Solution';}else{sol.style.display='block';btn.textContent='Hide Solution';}}
+function showScore(){const b=document.getElementById('score-banner');b.style.display='block';document.getElementById('score-text').textContent='All 5 problems completed.';document.getElementById('score-msg').textContent='TEV provides the benefit-side framework for BCA — the values estimated here are what goes in the numerator of the BCR in Topic 13.';b.scrollIntoView({behavior:'smooth',block:'nearest'});}
+</script>
+</body></html>
