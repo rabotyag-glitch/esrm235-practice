@@ -72,26 +72,32 @@
   <div class="problem-header"><span class="problem-num">Problem 1</span><span class="problem-type">Calculation — Finding X*</span></div>
   <div class="problem-body">
     <div class="problem-q">
-      <div class="context">Total social benefits of SO₂ abatement are <strong>TB(A) = 100A − 2A²</strong> and total social costs are <strong>TC(A) = A²</strong>, where A is abatement in million tons per year.</div>
-      Find the optimal abatement level <strong>A*</strong> by setting MSB = MSC. (Enter a whole number.)
+      <div class="context">The table shows the <strong>total</strong> social benefit and <strong>total</strong> social cost of SO₂ abatement at each level of abatement A (in million tons per year).
+      <table class="data-table">
+        <tr><th>Abatement A</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr><td>Total benefit (TB)</td><td>0</td><td>90</td><td>160</td><td>210</td><td>240</td><td>250</td></tr>
+        <tr><td>Total cost (TC)</td><td>0</td><td>15</td><td>45</td><td>90</td><td>150</td><td>225</td></tr>
+      </table></div>
+      Using marginal thinking — keep abating while the next unit's marginal benefit exceeds its marginal cost — find the abatement level <strong>A*</strong> that maximizes net social benefit. <em>(No calculus needed: just work with the change from one row to the next. Enter a whole number.)</em>
     </div>
     <div class="num-row">
       <label>Optimal abatement A* =</label>
-      <input type="text" id="q1-input" placeholder="tons (millions)">
+      <input type="text" id="q1-input" placeholder="million tons">
     </div>
-    <button class="btn-check" onclick="checkNum(1, 100/6, 0.5)">Check Answer</button>
+    <button class="btn-check" onclick="checkNum(1, 3, 0.5)">Check Answer</button>
     <button class="btn-solution" onclick="toggleSolution(1)" style="display:none" id="sol-btn-1">Show Solution</button>
     <div class="feedback" id="fb-1"></div>
     <div class="solution-box" id="sol-1">
       <strong class="label">Worked Solution</strong>
-      Take derivatives to get marginal functions:<br>
-      <div class="math-block">MSB = dTB/dA = 100 − 4A
-MSC = dTC/dA = 2A</div>
-      Set MSB = MSC and solve:<br>
-      <div class="math-block">100 − 4A = 2A
-100 = 6A
-A* = 100/6 ≈ 16.67 million tons</div>
-      At A* = 100/6, the marginal benefit of another ton of abatement exactly equals its marginal cost. Any less abatement leaves beneficial reductions on the table; any more abatement costs more than it is worth.
+      The marginal value of a total is just its change from one row to the next — no derivatives required. Build the marginal columns:
+      <table class="data-table">
+        <tr><th>Unit of abatement</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
+        <tr><td>Marginal benefit (change in TB)</td><td>90</td><td>70</td><td>50</td><td>30</td><td>10</td></tr>
+        <tr><td>Marginal cost (change in TC)</td><td>15</td><td>30</td><td>45</td><td>60</td><td>75</td></tr>
+        <tr><td>Marginal net benefit (MB − MC)</td><td>+75</td><td>+40</td><td>+5</td><td>−30</td><td>−65</td></tr>
+      </table>
+      Do every unit whose marginal benefit still beats its marginal cost. The 1st, 2nd, and 3rd units each add more benefit than cost; the 4th unit costs more than it returns (MC 60 &gt; MB 30), so stop. The efficient level is <span class="math">A* = 3 million tons</span>.<br><br>
+      You can confirm it directly with the net-social-benefit row (TB − TC): 0, 75, 115, <strong>120</strong>, 90, 25 — which peaks at A = 3. Marginal thinking and the NSB total agree, and neither needs calculus.
     </div>
   </div>
 </div>
@@ -123,37 +129,40 @@ A* = 100/6 ≈ 16.67 million tons</div>
 
 <!-- ── Problem 3 ── -->
 <div class="problem-card" id="card-3">
-  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Calculation — Equimarginal Principle</span></div>
+  <div class="problem-header"><span class="problem-num">Problem 3</span><span class="problem-type">Calculation — Marginals from Totals</span></div>
   <div class="problem-body">
     <div class="problem-q">
-      <div class="context">Two power plants must together achieve <strong>60 tons</strong> of SO₂ abatement. Their marginal abatement cost functions are:<br>
-      Plant A: <strong>MAC_A = 3q_A</strong><br>
-      Plant B: <strong>MAC_B = q_B</strong><br>
-      where q_A and q_B are each plant's abatement in tons.</div>
-      To minimize total abatement cost, use the equimarginal principle (set MAC_A = MAC_B). Find the cost-minimizing allocation.
+      <div class="context">A city is deciding how many units of wetland to restore for flood protection. The table gives the <strong>total</strong> benefit and <strong>total</strong> cost (in $ thousand per year) at each level of restoration A.
+      <table class="data-table">
+        <tr><th>Restoration A</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr><td>Total benefit (TB)</td><td>0</td><td>50</td><td>90</td><td>120</td><td>140</td><td>150</td></tr>
+        <tr><td>Total cost (TC)</td><td>0</td><td>10</td><td>26</td><td>48</td><td>76</td><td>110</td></tr>
+      </table></div>
+      Working from the table (no calculus): (a) what is the <strong>marginal benefit of the 3rd unit</strong> of restoration? (b) what is the <strong>optimal level A*</strong> that maximizes net social benefit?
     </div>
     <div class="num-row">
-      <label>Plant A abatement q_A =</label>
-      <input type="text" id="q3a-input" placeholder="tons">
+      <label>(a) Marginal benefit of the 3rd unit =</label>
+      <input type="text" id="q3a-input" placeholder="$ thousand">
     </div>
     <div class="num-row">
-      <label>Plant B abatement q_B =</label>
-      <input type="text" id="q3b-input" placeholder="tons">
+      <label>(b) Optimal level A* =</label>
+      <input type="text" id="q3b-input" placeholder="units">
     </div>
-    <button class="btn-check" onclick="checkTwoPart(3, 15, 45, 0.5)">Check Answer</button>
+    <button class="btn-check" onclick="checkTwoPart(3, 30, 3, 0.5)">Check Answer</button>
     <button class="btn-solution" onclick="toggleSolution(3)" style="display:none" id="sol-btn-3">Show Solution</button>
     <div class="feedback" id="fb-3"></div>
     <div class="solution-box" id="sol-3">
       <strong class="label">Worked Solution</strong>
-      Step 1 — Set MAC_A = MAC_B:
-      <div class="math-block">3q_A = q_B  →  q_B = 3q_A</div>
-      Step 2 — Apply the total abatement constraint:
-      <div class="math-block">q_A + q_B = 60
-q_A + 3q_A = 60
-4q_A = 60
-q_A = 15 tons,  q_B = 45 tons</div>
-      Step 3 — Verify: MAC_A = 3(15) = 45, MAC_B = 1(45) = 45. ✓ Both plants face the same marginal cost, so no further reallocation could reduce total cost.<br><br>
-      <em>Intuition:</em> Plant B has lower abatement costs, so it does most of the heavy lifting. If instead each plant abated 30 tons: MAC_A = 90, MAC_B = 30 — a large gap, signaling that shifting abatement from A to B would save money.
+      (a) The marginal benefit of a unit is just the change in total benefit when you add it:
+      <div class="math-block">MB of 3rd unit = TB(3) − TB(2) = 120 − 90 = $30 thousand</div>
+      (b) Build the marginal columns from the row-to-row changes and stop where marginal benefit no longer beats marginal cost:
+      <table class="data-table">
+        <tr><th>Unit</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
+        <tr><td>Marginal benefit (change in TB)</td><td>50</td><td>40</td><td>30</td><td>20</td><td>10</td></tr>
+        <tr><td>Marginal cost (change in TC)</td><td>10</td><td>16</td><td>22</td><td>28</td><td>34</td></tr>
+        <tr><td>Marginal net benefit (MB − MC)</td><td>+40</td><td>+24</td><td>+8</td><td>−8</td><td>−24</td></tr>
+      </table>
+      The 1st through 3rd units each add more benefit than cost; the 4th unit costs more than it returns (MC 28 &gt; MB 20), so stop. The efficient level is <span class="math">A* = 3 units</span>. Confirm with the net-social-benefit total (TB − TC): 0, 40, 64, <strong>72</strong>, 64, 40 — which peaks at A = 3.
     </div>
   </div>
 </div>
@@ -246,10 +255,10 @@ function checkNum(num, correct, tol) {
   fb.style.display = 'block'; btn.disabled = true;
   document.getElementById('q' + num + '-input').disabled = true;
   if (Math.abs(val - correct) <= tol) {
-    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct! A* ≈ ' + correct.toFixed(2) + ' million tons.';
+    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct! A* = ' + correct + ' million tons — the last unit whose marginal benefit still exceeds its marginal cost.';
     document.getElementById('card-' + num).classList.add('solved');
   } else {
-    fb.className = 'feedback incorrect'; fb.innerHTML = '✗ Not quite. Hint: differentiate TB and TC to get MSB and MSC, then set them equal. See the worked solution.';
+    fb.className = 'feedback incorrect'; fb.innerHTML = '✗ Not quite. Hint: build the marginal columns (the change in TB and in TC from one row to the next) and find the last unit where marginal benefit still beats marginal cost. See the worked solution.';
   }
   document.getElementById('sol-btn-' + num).style.display = 'inline-block';
   answered.add(num); updateProgress();
@@ -267,11 +276,11 @@ function checkTwoPart(num, correctA, correctB, tol) {
   document.getElementById('q' + num + 'b-input').disabled = true;
   const okA = Math.abs(valA - correctA) <= tol, okB = Math.abs(valB - correctB) <= tol;
   if (okA && okB) {
-    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct! q_A = ' + correctA + ' tons, q_B = ' + correctB + ' tons. Both plants face the same MAC at the optimum.';
+    fb.className = 'feedback correct'; fb.innerHTML = '✓ Correct on both parts. The marginal benefit of a unit is the change in total benefit; the optimum is the last unit whose marginal benefit still exceeds its marginal cost.';
     document.getElementById('card-' + num).classList.add('solved');
   } else {
     fb.className = 'feedback incorrect';
-    fb.innerHTML = '✗ Not quite.' + (!okA ? ' Check q_A.' : '') + (!okB ? ' Check q_B.' : '') + ' Hint: set MAC_A = MAC_B and use the constraint q_A + q_B = 60.';
+    fb.innerHTML = '✗ Not quite.' + (!okA ? ' Re-check (a): the marginal benefit of the 3rd unit is TB(3) − TB(2).' : '') + (!okB ? ' Re-check (b): stop at the last unit where MB still beats MC.' : '');
   }
   document.getElementById('sol-btn-' + num).style.display = 'inline-block';
   answered.add(num); updateProgress();
